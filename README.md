@@ -8,14 +8,17 @@
 
 ---
 
-## 项目
+## 项目矩阵：法学方法论工程化
 
-| 项目 | 说明 |
-| --- | --- |
-| [cn-legal-citation](https://github.com/liujunchao-nju/cn-legal-citation) | 按《法学引注手册》（第二版）生成中文法学脚注。覆盖 11 类文献，规则与代码分离，31 项单元测试 |
-| [gutachten-cn](https://github.com/liujunchao-nju/gutachten-cn) | 鉴定式案例分析：刑法阶层检验与民法请求权基础。四套检视程式可配置（三阶层／二阶层／四要件校验／请求权基础七步），附公开案例范文，24 项单元测试 |
-| [contract-review-checklist](https://github.com/liujunchao-nju/contract-review-checklist) | 合同审查清单：三观四步分层框架，八类合同的审查项、条款标准与风险信号词。法条引用经逐条核验，36 项单元测试 |
-| [legal-writing-samples](https://github.com/liujunchao-nju/legal-writing-samples) | 法律文书范文库：六类文书的要素模型与写作大纲，六篇基于公开案例改写的范文（标注参照案号）。条号纳入自动校验，67 项单元测试 |
+| 项目 | 定位与覆盖规模 | 工程特征 |
+| --- | --- | --- |
+| [cn-legal-citation](https://github.com/liujunchao-nju/cn-legal-citation) | 学术引注确定性引擎：按《法学引注手册》（第二版）覆盖 69 类文献与全部 150 条体例 | 规则 YAML 与引擎分离，支持 Word 页下脚注提取/核查/改写 |
+| [gutachten-cn](https://github.com/liujunchao-nju/gutachten-cn) | 鉴定式案例分析：刑法阶层与罪名程式、民法请求权基础、行政行为合法性审查，共 17 套检视体系 | 大纲生成、结构校验（三级证据）、只问不答练习卷 |
+| [contract-review-checklist](https://github.com/liujunchao-nju/contract-review-checklist) | 合同审查清单：三观四步分层框架，覆盖 15 类常见合同的审查项、风险信号词与市场基准区间 | 立场切换（甲方/乙方）、法条白名单校验 |
+| [legal-writing-samples](https://github.com/liujunchao-nju/legal-writing-samples) | 法律文书范文库：15 类诉讼与非诉文书要素模型、写作大纲与 15 篇示例/案例改写范文 | 参照人民法院案例库/指导性案例，条号联合自动校验 |
+| [awesome-legaltech](https://github.com/liujunchao-nju/awesome-legaltech) | 法律科技资源导航：含全球法律开放数据集、MCP 服务与中国法 LegalTech 工具索引 | 自动化死链与时效性巡检 |
+
+工作流闭环：`文献引注规范 (cn-legal-citation)` → `案例请求权/阶层推演 (gutachten-cn)` → `交易条款审查 (contract-review-checklist)` → `诉讼与非诉文书输出 (legal-writing-samples)`。
 
 ## 关注方向
 
