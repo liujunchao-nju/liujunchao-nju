@@ -25,13 +25,13 @@ flowchart LR
 
 ## 核心项目矩阵
 
-| 项目 | 版本 | 覆盖规模与核心能力 | Word 原生能力 | 协议与验证 |
-| --- | :---: | --- | --- | --- |
-| [cn-legal-citation](https://github.com/liujunchao-nju/cn-legal-citation) | `v0.4.0` | 《法学引注手册》（第二版）69 类文献与 150 条体例；BibTeX / CSL-JSON（Zotero）/ RIS（知网）导入；同前注与悬空引用解析；正文法条案号扫描；4 套期刊方言 | 页下脚注提取/核查/改写 + 原生 `<w:i/>` 斜体写回 | MCP（7 工具）/ Skill / 232 测试 |
-| [contract-review-checklist](https://github.com/liujunchao-nju/contract-review-checklist) | `v0.3.0` | 三观四步框架；15 类合同自动识别（`--type auto`）；甲/乙方立场翻转；63 条现行法条白名单；市场基准区间；两版合同漂移对比与谈判备忘录 | 正文提取、原生批注写回与 `<w:del>/<w:ins>` Track Changes 修订红线 | MCP（6 工具）/ Skill / 99 测试 |
-| [gutachten-cn](https://github.com/liujunchao-nju/gutachten-cn) | `v0.4.0` | 刑法阶层与 7 大具体罪名、民法请求权基础与各论、行政行为合法性审查共 20 套检视体系；三级证据、阶层顺序倒置、递进阻断豁免与论证深度比例分析 | Word `Heading 1-6` 样式还原校验 + 离线 HTML 可视化报告 | MCP（5 工具）/ Skill / 70 测试 |
-| [legal-writing-samples](https://github.com/liujunchao-nju/legal-writing-samples) | `v0.3.0` | 15 类诉讼与非诉文书要素模型；15 篇公开案例改写/脱敏范文；结构化变量装配（`lws draft`）；「法律名称 + 条号」联合白名单校验（适配 2023 民诉法条号位移） | `.docx` 文书校验 + 标准 A4 法院样式 `.docx` 零依赖生成 | MCP（6 工具）/ Skill / 77 测试 |
-| [awesome-legaltech](https://github.com/liujunchao-nju/awesome-legaltech) | 持续维护 | 中国法与全球法律科技全景导航：能力对比矩阵、中文 Legal MCP、开源数据集与评测基准、官方免费权威检索源 | 自动化死链巡检与本地目录/合规审计脚本 | CI 巡检 / CC0 |
+| 项目 | 版本 | 覆盖规模与核心能力 | 在线体验（零上传） | 协议与验证 |
+| --- | :---: | --- | :---: | --- |
+| [cn-legal-citation](https://github.com/liujunchao-nju/cn-legal-citation) | `v0.4.0` | 《法学引注手册》（第二版）69 类文献与 150 条体例；BibTeX / CSL-JSON（Zotero）/ RIS（知网）导入；同前注与悬空引用解析；正文法条案号扫描；Word 页下脚注斜体写回 | [在线引注工坊](https://liujunchao-nju.github.io/cn-legal-citation/) | MCP（7 工具）/ Skill / 232 测试 |
+| [contract-review-checklist](https://github.com/liujunchao-nju/contract-review-checklist) | `v0.3.0` | 三观四步框架；15 类合同自动识别（`--type auto`）；甲/乙方立场翻转；63 条现行法条白名单；Word 原生批注与 `<w:del>/<w:ins>` Track Changes 修订红线；两版漂移对比与谈判备忘录 | [在线合同速检台](https://liujunchao-nju.github.io/contract-review-checklist/) | MCP（6 工具）/ Skill / 99 测试 |
+| [gutachten-cn](https://github.com/liujunchao-nju/gutachten-cn) | `v0.4.0` | 刑法阶层与 7 大具体罪名、民法请求权基础与各论、行政行为合法性审查共 20 套检视体系；Word `Heading 1-6` 还原校验、阶层倒置、递进阻断与论证深度比例分析 | [在线鉴定式工作台](https://liujunchao-nju.github.io/gutachten-cn/) | MCP（5 工具）/ Skill / 70 测试 |
+| [legal-writing-samples](https://github.com/liujunchao-nju/legal-writing-samples) | `v0.3.0` | 15 类诉讼与非诉文书要素模型；15 篇公开案例改写/脱敏范文；结构化文书装配（`lws draft`）与标准 A4 法院排版 `.docx` 零依赖生成；现行条号联合白名单校验 | [在线文书装配台](https://liujunchao-nju.github.io/legal-writing-samples/) | MCP（6 工具）/ Skill / 77 测试 |
+| [awesome-legaltech](https://github.com/liujunchao-nju/awesome-legaltech) | 持续维护 | 中国法与全球法律科技全景导航：能力对比矩阵、中文 Legal MCP、开源数据集与评测基准、官方免费权威检索源 | [仓库导航](https://github.com/liujunchao-nju/awesome-legaltech#chinese-legaltech-ecosystem-中文法律科技生态) | CI 巡检 / CC0 |
 
 ---
 
