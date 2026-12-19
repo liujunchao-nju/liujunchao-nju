@@ -6,7 +6,7 @@
 
 *Law undergraduate at Nanjing University. I build tools for Chinese legal research and writing, and test where their results fall short.*
 
-[类案审查](#类案审查) · [调解参考](#调解参考) · [四个离线工具](#四个离线工具) · [写作](#写作) · [联系](#联系)
+[类案审查](#类案审查) · [调解参考](#调解参考) · [四个离线工具](#四个离线工具) · [法律科技导航](#法律科技导航) · [写作](#写作) · [联系](#联系)
 
 ## 类案审查
 
@@ -16,30 +16,43 @@
 
 后来，我用个人版的固定离线索引把 60 道口语题各跑了三次。候选顺序逐题一致，但有 7 道题每次都没在同类前八条里找到预设目标。追到完整排名，5 个目标排在后面，另 2 个和提问没有共同检索词。
 
-[读项目复盘](https://github.com/liujunchao-nju/similar-case-review) · [动手改一道虚构案例](https://liujunchao-nju.github.io/similar-case-review/) · [查看匿名对照与局限](https://github.com/liujunchao-nju/similar-case-review/blob/main/docs/evaluation.md)
+[试试第二道虚构题](https://liujunchao-nju.github.io/similar-case-review/)。选「换个说法」，只取一条，排第一的案例恰好符合要求。把候选数量加到四条，才会发现还有另一件也该保留。可以导出这次的排名，逐一核对哪些案例没被找到，哪些在复核时被排除了。
+
+[读项目复盘](https://github.com/liujunchao-nju/similar-case-review) · [查看匿名对照与局限](https://github.com/liujunchao-nju/similar-case-review/blob/main/docs/evaluation.md)
 
 ## 调解参考
 
-[和事佬调解参考工作台](https://github.com/liujunchao-nju/heshilao-mediation-assistant)是我参加「苏法杯」法律 AI 智能体开发竞赛的作品。打开[在线演示](https://liujunchao-nju.github.io/heshilao-mediation-assistant/)，可以用预设案例体验补问、阅读调解报告，再点开报告引用的依据核对原文。
+[和事佬调解参考工作台](https://github.com/liujunchao-nju/heshilao-mediation-assistant)是我参加「苏法杯」法律 AI 智能体开发竞赛的作品。打开[在线演示](https://liujunchao-nju.github.io/heshilao-mediation-assistant/)，可以选楼上漏水体验补问，或选租房押金，点开报告的引用核对依据。四个场景都是固定回放。输入其他纠纷时，如果找不到唯一匹配，页面会提示重新选择。
 
 ## 四个离线工具
 
-四个项目都能离线运行，提供 Python API、命令行、Word 文档处理、Agent Skill 与 MCP 接口。四个项目合计 478 项回归测试、24 个 MCP 工具。类案审查实验单独计数。
+我把四个重复遇到的问题做成离线工具。下方演示请使用虚构或脱敏材料。每一项都可以先在浏览器试用，再用本地源码处理文件。
 
-| 项目 | PyPI / 版本 | 覆盖规模与核心能力 | 在线体验（零上传） | 接口与测试 |
-| --- | :---: | --- | :---: | --- |
-| [cn-legal-citation](https://github.com/liujunchao-nju/cn-legal-citation) | [`v0.4.0`](https://pypi.org/project/cn-legal-citation/) | 《法学引注手册》（第二版）69 类文献与 150 条体例，BibTeX / CSL-JSON（Zotero）/ RIS（知网）导入，同前注与悬空引用解析，正文法条案号扫描，Word 页下脚注斜体写回 | [在线引注工坊](https://liujunchao-nju.github.io/cn-legal-citation/) | MCP（7 工具）/ Skill / 232 测试 |
-| [contract-review-checklist](https://github.com/liujunchao-nju/contract-review-checklist) | [`v0.3.0`](https://pypi.org/project/contract-review-checklist/) | 三观四步框架，15 类合同自动识别（`--type auto`），甲/乙方立场翻转，63 条现行法条白名单，Word 原生批注与 `<w:del>/<w:ins>` Track Changes 修订红线，两版漂移对比与谈判备忘录 | [在线合同速检台](https://liujunchao-nju.github.io/contract-review-checklist/) | MCP（6 工具）/ Skill / 99 测试 |
-| [gutachten-cn](https://github.com/liujunchao-nju/gutachten-cn) | [`v0.4.0`](https://pypi.org/project/gutachten-cn/) | 刑法阶层与 7 大具体罪名、民法请求权基础与各论、行政行为合法性审查共 20 套检视体系，Word `Heading 1-6` 还原校验、阶层倒置、递进阻断与论证深度比例分析 | [在线鉴定式工作台](https://liujunchao-nju.github.io/gutachten-cn/) | MCP（5 工具）/ Skill / 70 测试 |
-| [legal-writing-samples](https://github.com/liujunchao-nju/legal-writing-samples) | [`v0.3.0`](https://pypi.org/project/legal-writing-samples/) | 15 类诉讼与非诉文书要素模型，15 篇公开案例改写/脱敏范文，结构化文书装配（`lws draft`）与标准 A4 法院排版 `.docx` 零依赖生成，现行条号联合白名单校验 | [在线文书装配台](https://liujunchao-nju.github.io/legal-writing-samples/) | MCP（6 工具）/ Skill / 77 测试 |
+| 想解决的问题 | 在线试一次 | 代码与主分支测试 |
+| --- | --- | --- |
+| 改投期刊后，哪些脚注要改？ | [对照两套标点体例](https://liujunchao-nju.github.io/cn-legal-citation/)，导出一批题录 | [cn-legal-citation](https://github.com/liujunchao-nju/cn-legal-citation) · 235 项 |
+| 合同第二稿改掉了什么？ | [定位风险原句](https://liujunchao-nju.github.io/contract-review-checklist/)，固定基线，复核新增和消失的信号 | [contract-review-checklist](https://github.com/liujunchao-nju/contract-review-checklist) · 101 项 |
+| 案例分析漏了哪一步？ | [检查论证顺序](https://liujunchao-nju.github.io/gutachten-cn/)，把漏项导成 Anki 问答卡 | [gutachten-cn](https://github.com/liujunchao-nju/gutachten-cn) · 73 项 |
+| 文书的标题齐了，内容填完了吗？ | [点击未填字段](https://liujunchao-nju.github.io/legal-writing-samples/)，把结构化草稿交给本地工具生成 Word 文档 | [legal-writing-samples](https://github.com/liujunchao-nju/legal-writing-samples) · 83 项 |
 
-```bash
-pip install cn-legal-citation contract-review-checklist gutachten-cn legal-writing-samples
-```
+四个仓库共 492 项测试，提供 Python API、命令行、Word 文件处理、Agent Skill 和合计 24 个 MCP 工具。规则保存在 YAML 文件里。比如我会检查合同清单引用的条号能否在规则库里找到。具体条款能否适用于手上的案子，还要回到事实和原文。
 
-四个工具把规则放在 YAML 文件中，Word 文档处理和 MCP 服务用 Python 标准库实现。拿合同审查举例，清单中引用的条号必须能在对应的规则库里找到。测试能拦住找不到出处的编号，具体条款是否适用于手上的案子，仍要回到事实和原文。
+<details>
+<summary>安装已发布版本</summary>
 
-我还维护 [awesome-legaltech 中文法律科技导航](https://github.com/liujunchao-nju/awesome-legaltech#chinese-legaltech-ecosystem-中文法律科技生态)，收录法律检索与文书工具、评测资料和官方免费检索入口。
+    pip install cn-legal-citation contract-review-checklist gutachten-cn legal-writing-samples
+
+[引注 v0.4.0](https://pypi.org/project/cn-legal-citation/) · [合同 v0.3.0](https://pypi.org/project/contract-review-checklist/) · [鉴定式 v0.4.0](https://pypi.org/project/gutachten-cn/) · [文书 v0.3.0](https://pypi.org/project/legal-writing-samples/)
+
+批量体例对照、漏项卡片导出和文书严格检查请按对应仓库的说明从 main 分支运行。网页演示随源码更新，可能领先于安装包。
+
+</details>
+
+## 法律科技导航
+
+想找公开检索入口、评测资料或开源工具，可以在[法律科技导航](https://liujunchao-nju.github.io/awesome-legaltech/)里按主题筛选，勾选条目后导出自己的清单。这里保留了[上游项目和我补充的中文资源](https://github.com/liujunchao-nju/awesome-legaltech)，离线能力只标记有明确说明的项目。
+
+[查看七个演示的浏览器测试和主页计数校验](https://github.com/liujunchao-nju/liujunchao-nju/tree/main/tools)。测试在桌面和手机宽度下执行实际操作，包括用同一条虚构合同确认风险位置，检查导出的复核清单是否带出原句。
 
 ## 写作
 
