@@ -2,7 +2,9 @@
 
 南京大学法学院 2025 级本科生，关注法律检索、合同审查与合规。
 
-我把学法律时反复要做的判断写成能检查的步骤。比如，一份类案报告为什么选这几件？一份合同换了审查立场，哪些风险要重新看？一条脚注改过之后，还能不能找到原来的出处？
+我在做类案检索时遇到过一个问题。同样的提问，报告里的案例数量有时会变。如果只看最后一页，很难说清问题出在检索还是写报告。现在我把每一步的输入、候选和取舍分开检查。做合同和文书工具时，我也沿用了这个习惯。
+
+**一分钟试验**　[打开类案对照题](https://liujunchao-nju.github.io/similar-case-review/?demo=compare)，把候选从 3 条加到 4 条，再勾选「模拟报告漏列」。前一步多找回一件目标，后一步的检索排名没变，报告却少了一件。两种问题需要回查的地方不同。
 
 *Law undergraduate at Nanjing University. I build tools for Chinese legal research and writing, and test where their results fall short.*
 
@@ -10,32 +12,32 @@
 
 ## 类案审查
 
-**同一段咨询，为什么一次列出一件案例，另一次列出三件？**
+**重复提问，结果稳定，就能放心吗？**
 
-这是我在实习中反复调试过的问题。我沿着报告往回查，把检索、逐案复核和最终展示拆开，分别核对哪些记录进来了，哪些又在写报告时消失了。
+实习中，我把同一问题反复交给工作流，逐一核对检索结果、复核保留项和报告里的案号。调试后，同一问题能稳定找回相同的一批案例。下一步，我想知道它有没有稳定地漏掉什么。
 
 后来，我用个人版的固定离线索引把 60 道口语题各跑了三次。候选顺序逐题一致，但有 7 道题每次都没在同类前八条里找到预设目标。追到完整排名，5 个目标排在后面，另 2 个和提问没有共同检索词。
 
-[试试第二道虚构题](https://liujunchao-nju.github.io/similar-case-review/)。选「换个说法」，只取一条，排第一的案例恰好符合要求。把候选数量加到四条，才会发现还有另一件也该保留。可以导出这次的排名，逐一核对哪些案例没被找到，哪些在复核时被排除了。
+上面的互动试验用的是虚构题，能逐条核对排序、入选理由和人为设置的漏列。60 道题只公开匿名汇总，两组数据分开评估。
 
 [读项目复盘](https://github.com/liujunchao-nju/similar-case-review) · [查看匿名对照与局限](https://github.com/liujunchao-nju/similar-case-review/blob/main/docs/evaluation.md)
 
 ## 调解参考
 
-[和事佬调解参考工作台](https://github.com/liujunchao-nju/heshilao-mediation-assistant)是我参加「苏法杯」法律 AI 智能体开发竞赛的作品。打开[在线演示](https://liujunchao-nju.github.io/heshilao-mediation-assistant/)，可以选楼上漏水体验补问，或选租房押金，点开报告的引用核对依据。四个场景都是固定回放。输入其他纠纷时，如果找不到唯一匹配，页面会提示重新选择。
+[和事佬调解参考工作台](https://github.com/liujunchao-nju/heshilao-mediation-assistant)是我参加「苏法杯」法律 AI 智能体开发竞赛的作品。打开[在线演示](https://liujunchao-nju.github.io/heshilao-mediation-assistant/)，可以选楼上漏水体验补问，或选租房押金，点开报告的引用核对依据。四个场景都是固定回放。遇到押金、漏水和欠薪混在一起的叙述，页面会分列要核对的问题，供使用者选一个场景单独查看。
 
 ## 四个离线工具
 
-我把四个重复遇到的问题做成离线工具。下方演示请使用虚构或脱敏材料。每一项都可以先在浏览器试用，再用本地源码处理文件。
+[看四个可复现的反例](https://github.com/liujunchao-nju/liujunchao-nju/blob/main/tools/cases.md)，包括一条被否定的合同条款和一份只有标题的起诉状。下方演示请使用虚构或脱敏材料。每一项都可以先在浏览器试用，再用本地源码处理文件。
 
 | 想解决的问题 | 在线试一次 | 代码与主分支测试 |
 | --- | --- | --- |
-| 改投期刊后，哪些脚注要改？ | [对照两套标点体例](https://liujunchao-nju.github.io/cn-legal-citation/)，导出一批题录 | [cn-legal-citation](https://github.com/liujunchao-nju/cn-legal-citation) · 235 项 |
-| 合同第二稿改掉了什么？ | [定位风险原句](https://liujunchao-nju.github.io/contract-review-checklist/)，固定基线，复核新增和消失的信号 | [contract-review-checklist](https://github.com/liujunchao-nju/contract-review-checklist) · 101 项 |
-| 案例分析漏了哪一步？ | [检查论证顺序](https://liujunchao-nju.github.io/gutachten-cn/)，把漏项导成 Anki 问答卡 | [gutachten-cn](https://github.com/liujunchao-nju/gutachten-cn) · 73 项 |
-| 文书的标题齐了，内容填完了吗？ | [点击未填字段](https://liujunchao-nju.github.io/legal-writing-samples/)，把结构化草稿交给本地工具生成 Word 文档 | [legal-writing-samples](https://github.com/liujunchao-nju/legal-writing-samples) · 83 项 |
+| 改投期刊后，哪些脚注要改？ | [对照两套标点体例](https://liujunchao-nju.github.io/cn-legal-citation/)，导出一批题录 | [cn-legal-citation](https://github.com/liujunchao-nju/cn-legal-citation) · 241 项 |
+| 合同第二稿改掉了什么？ | [逐处核对否定句](https://liujunchao-nju.github.io/contract-review-checklist/)，比较同一条款在两稿中的增删 | [contract-review-checklist](https://github.com/liujunchao-nju/contract-review-checklist) · 101 项 |
+| 案例分析漏了哪一步？ | [检查顺序和终止声明](https://liujunchao-nju.github.io/gutachten-cn/)，把漏项导成 Anki 问答卡 | [gutachten-cn](https://github.com/liujunchao-nju/gutachten-cn) · 81 项 |
+| 文书的标题齐了，内容填完了吗？ | [定位占位符和缺项](https://liujunchao-nju.github.io/legal-writing-samples/)，把结构化草稿交给本地工具生成 Word 文档 | [legal-writing-samples](https://github.com/liujunchao-nju/legal-writing-samples) · 91 项 |
 
-四个仓库共 492 项测试，提供 Python API、命令行、Word 文件处理、Agent Skill 和合计 24 个 MCP 工具。规则保存在 YAML 文件里。比如我会检查合同清单引用的条号能否在规则库里找到。具体条款能否适用于手上的案子，还要回到事实和原文。
+四个仓库共 514 项测试，提供 Python API、命令行、Word 文件处理、Agent Skill 和合计 24 个 MCP 工具。规则保存在 YAML 文件里。比如我会检查合同清单引用的条号能否在规则库里找到。具体条款能否适用于手上的案子，还要回到事实和原文。
 
 <details>
 <summary>安装已发布版本</summary>

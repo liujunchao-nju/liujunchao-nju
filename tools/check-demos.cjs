@@ -64,6 +64,18 @@ const origin = "https://liujunchao-nju.github.io";
       if (errors.length) throw Error(errors.join(" "));
       await fit();
       if (k === "C") {
+        await id("docType").selectOption("journal");
+        for (const year of ["20X6", "2025-2026", ""]) {
+          await fill("f_year", year);
+          assert.ok(await id("queue").isDisabled());
+          assert.match(await text("validation"), /年份/);
+        }
+        await fill("f_year", "2026");
+        await fill("f_issue", "");
+        assert.ok(await id("queue").isDisabled());
+        await fill("f_issue", "2");
+        await fill("f_title", "");
+        assert.ok(await id("queue").isDisabled());
         await id("docType").selectOption("book");
         await fill("f_title", "001");
         assert.ok(
@@ -106,6 +118,18 @@ const origin = "https://liujunchao-nju.github.io";
         await fill("contractText", "协商解决。");
         assert.match(await text("changes"), /不再命中\s+(?!无)\S+/);
         assert.equal(await l("#evidence select").count(), 0);
+        await fill(
+          "contractText",
+          "甲方享有最终解释权。双方确认任何一方均不享有最终解释权。",
+        );
+        assert.equal(await l("#evidence select").count(), 2);
+        assert.match(await text("evidence"), /含否定或限制/);
+        await click("freeze");
+        await fill("contractText", "甲方享有最终解释权。");
+        assert.match(await text("changes"), /减少 1 处，增加 0 处/);
+        assert.match(await text("changes"), /不享有最终解释权/);
+        await fill("contractText", "乙方享有最终解释权。");
+        assert.match(await text("changes"), /减少 2 处，增加 1 处/);
       } else if (k === "G") {
         await l("#sysBody input").first().check();
         await id("modeSelect").selectOption("practice");
@@ -130,6 +154,20 @@ const origin = "https://liujunchao-nju.github.io";
               .split("\n")
               .every((x) => x.split("\t").length === 2),
         );
+        for (const msg of [
+          "无法认定正当防卫成立，仍需审查。",
+          "不构成犯罪吗？",
+          "若正当防卫成立，则不构成犯罪。",
+        ]) {
+          await fill("reportInput", "# 客观构成要件\n" + msg);
+          assert.doesNotMatch(await text("chkTable"), /已阻断/);
+        }
+        await fill("reportInput", "# 客观构成要件\n正当防卫成立。");
+        assert.match(await text("chkTable"), /已阻断/);
+        await click("ignoreStop");
+        assert.doesNotMatch(await text("chkTable"), /已阻断/);
+        await fill("reportInput", "# 客观构成要件\n# 主观构成要件");
+        assert.match(await text("diagnosis"), /仅有标题/);
       } else if (k === "L") {
         await l(".tab").nth(1).click();
         assert.ok(await id("toCheck").isDisabled());
@@ -153,13 +191,51 @@ const origin = "https://liujunchao-nju.github.io";
         assert.ok((await id("chkText").inputValue()).includes("虚构乙"));
         await fill("chkText", "《<i>虚构名称</i>》第六条");
         assert.equal(await l("#chkResult i").count(), 0);
+        await fill(
+          "chkText",
+          "原告 被告 诉讼请求 事实与理由 证据 此致 具状人 【待补充：诉讼请求】",
+        );
+        assert.doesNotMatch(await text("chkResult"), /100/);
+        await l("#preflight button").first().click();
+        assert.equal(
+          await id("chkText").evaluate((e) =>
+            e.value.slice(e.selectionStart, e.selectionEnd),
+          ),
+          "【待补充：诉讼请求】",
+        );
+        await fill(
+          "chkText",
+          "原告甲 被告乙 诉讼请求返还设备 事实与理由 证据 此致 具状人甲",
+        );
+        assert.match(await text("preflight"), /核对落款/);
       } else if (k === "S") {
+        await p.goto(origin + prefix + "?demo=compare&check=" + Date.now(), {
+          timeout: 42000,
+        });
+        assert.equal(
+          await l('#topics button[aria-pressed="true"]').innerText(),
+          "换个说法",
+        );
+        assert.match(await text("metrics"), /召回 1\/2/);
         await l("#topics button").nth(1).click();
         await l("#limit button").first().click();
         assert.match(await text("metrics"), /1\/2/);
         const run = JSON.parse(await save("download", "run.json"));
         assert.deepEqual(run.ranked, ["A01"]);
         assert.equal(run.question, "Q2");
+        await l("#limit button").nth(2).click();
+        assert.match(await text("metrics"), /召回 1\/2/);
+        await l("#limit button").nth(3).click();
+        assert.match(await text("metrics"), /召回 2\/2/);
+        assert.match(await text("pair"), /原始提问/);
+        await click("expandReasons");
+        assert.equal(await l("#results details[open]").count(), 4);
+        await click("omit");
+        const omitted = JSON.parse(await save("download", "run.json"));
+        assert.deepEqual(omitted.direct, ["A02"]);
+        assert.equal(omitted.decisions.filter((d) => d.included).length, 1);
+        assert.equal(omitted.ranked.length, 4);
+        assert.match(await text("metrics"), /召回 2\/2/);
         await click("unknown");
         assert.ok(!(await id("download").isVisible()));
         await click("reset");
@@ -185,6 +261,33 @@ const origin = "https://liujunchao-nju.github.io";
         assert.equal(list.length, 1);
         await click("clear");
         await click("reset");
+        for (const q of [
+          "法律文书核验",
+          "法律科技合同审查",
+          "法律检索",
+          "合同审核",
+          "contract review",
+        ]) {
+          await fill("q", q);
+          assert.ok((await l("article").count()) > 0, q);
+        }
+        await fill("q", "法律检索");
+        assert.match(
+          await l("article h2").first().innerText(),
+          /法律法规数据库|人民法院案例库|裁判文书网/,
+        );
+        const expandedCount = Number((await text("count")).match(/\d+/)[0]);
+        await click("aliases");
+        assert.ok(
+          Number((await text("count")).match(/\d+/)[0]) < expandedCount,
+        );
+        await click("aliases");
+        await fill("q", "法律科技 合同智能审查 类案检索助手");
+        if (await l("#broaden").count()) await click("broaden");
+        else await click("any");
+        assert.ok((await l("article").count()) > 0);
+        assert.ok(await l('a[href*="contract-review-checklist"]').count());
+        await click("reset");
       } else if (k === "H") {
         await p
           .getByRole("button", { name: "开始梳理", exact: true })
@@ -198,6 +301,15 @@ const origin = "https://liujunchao-nju.github.io";
           .getByText(/没有唯一对应的演示/)
           .first()
           .waitFor({ state: "visible" });
+        const input = l("textarea").first();
+        await input.fill("房东不退押金，房屋漏水，另有工资尚未结清。");
+        await p.getByRole("button", { name: "查看场景回放" }).click();
+        assert.equal(await l(".dj-examples-chips button").count(), 3);
+        assert.match(await l(".dj-demo-boundary").innerText(), /各|分开核对/);
+        await input.fill("虚构场景，我没有遭受家暴，想拿回租房押金。");
+        await p.getByRole("button", { name: "查看场景回放" }).click();
+        assert.match(await l(".dj-form-error").innerText(), /人工核实/);
+        assert.equal(await l(".dj-examples-chips button").count(), 1);
         await l("textarea")
           .first()
           .fill("虚构场景，楼上漏水后应该如何核查原因并协商维修事宜");
