@@ -20,7 +20,7 @@
 
 上面的互动试验用的是虚构题，能逐条核对排序、入选理由和人为设置的漏列。60 道题只公开匿名汇总，两组数据分开评估。
 
-[读项目复盘](https://github.com/liujunchao-nju/similar-case-review) · [查看匿名对照与局限](https://github.com/liujunchao-nju/similar-case-review/blob/main/docs/evaluation.md)
+[读项目复盘](https://github.com/liujunchao-nju/similar-case-review) · [查看匿名对照与局限](https://github.com/liujunchao-nju/similar-case-review/blob/main/docs/evaluation.md)（35 项测试；新增倒排二元索引 BM25、槽位加权 hybrid、NDCG@K 对比评测、`pyproject.toml` 与 4 个 MCP 工具）
 
 ## 调解参考
 
@@ -32,12 +32,14 @@
 
 | 想解决的问题 | 在线试一次 | 代码与主分支测试 |
 | --- | --- | --- |
-| 改投期刊后，哪些脚注要改？ | [对照两套标点体例](https://liujunchao-nju.github.io/cn-legal-citation/)，导出一批题录 | [cn-legal-citation](https://github.com/liujunchao-nju/cn-legal-citation) · 241 项 |
-| 合同第二稿改掉了什么？ | [逐处核对否定句](https://liujunchao-nju.github.io/contract-review-checklist/)，比较同一条款在两稿中的增删 | [contract-review-checklist](https://github.com/liujunchao-nju/contract-review-checklist) · 101 项 |
-| 案例分析漏了哪一步？ | [检查顺序和终止声明](https://liujunchao-nju.github.io/gutachten-cn/)，把漏项导成 Anki 问答卡 | [gutachten-cn](https://github.com/liujunchao-nju/gutachten-cn) · 81 项 |
-| 文书的标题齐了，内容填完了吗？ | [定位占位符和缺项](https://liujunchao-nju.github.io/legal-writing-samples/)，把结构化草稿交给本地工具生成 Word 文档 | [legal-writing-samples](https://github.com/liujunchao-nju/legal-writing-samples) · 91 项 |
+| 改投期刊后，哪些脚注要改？ | [对照两套标点体例](https://liujunchao-nju.github.io/cn-legal-citation/)，导出一批题录 | [cn-legal-citation](https://github.com/liujunchao-nju/cn-legal-citation) · 245 项 |
+| 合同第二稿改掉了什么？ | [逐处核对否定句](https://liujunchao-nju.github.io/contract-review-checklist/)，比较同一条款在两稿中的增删 | [contract-review-checklist](https://github.com/liujunchao-nju/contract-review-checklist) · 105 项 |
+| 案例分析漏了哪一步？ | [检查顺序和终止声明](https://liujunchao-nju.github.io/gutachten-cn/)，把漏项导成 Anki 问答卡 | [gutachten-cn](https://github.com/liujunchao-nju/gutachten-cn) · 86 项 |
+| 文书的标题齐了，内容填完了吗？ | [定位占位符和缺项](https://liujunchao-nju.github.io/legal-writing-samples/)，把结构化草稿交给本地工具生成 Word 文档 | [legal-writing-samples](https://github.com/liujunchao-nju/legal-writing-samples) · 95 项 |
 
-四个仓库共 514 项测试，提供 Python API、命令行、Word 文件处理、Agent Skill 和合计 24 个 MCP 工具。规则保存在 YAML 文件里。比如我会检查合同清单引用的条号能否在规则库里找到。具体条款能否适用于手上的案子，还要回到事实和原文。
+四个仓库共 531 项测试（另类案审查 35 项，合计 566 项），`main` 分支已移除 `PyYAML` 运行时强依赖（预编译单文件 JSON bundle 常驻缓存，零第三方依赖即可运行），提供 Python API、命令行、Word 文件处理、Agent Skill 和合计 28 个 UTF-8 紧凑 MCP 工具（含 Resources / Prompts）。合同、文书与鉴定式三仓共享同一份 **106 条**统一核验法条白名单。具体条款能否适用于手上的案子，还要回到事实和原文。
+
+- **近期工程升级（2026-12-25）**：`cn-legal-citation` 冷加载切 JSON 快 11×、批核 100 条快 6×、修复 14 类 `date_cn` 异常与 `docio` $O(N^2)$ 查找；`contract-review-checklist` 补齐多处命中/否定语境对齐、跨条款一致性检查及无损词级 Track Changes（透传全部 XML 命名空间并写入 `trackRevisions`）；`gutachten-cn` 过滤代码块、修正加粗阻断与互斥区间字数统计并接入 106 条法条核验；`legal-writing-samples` 升级法院级 DOCX（`styles.xml`、页码域「第 X 页 共 Y 页」、原生表格与粗体）及金额分项加总核验。
 
 <details>
 <summary>安装已发布版本</summary>
