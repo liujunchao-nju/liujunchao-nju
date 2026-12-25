@@ -46,9 +46,9 @@
 
     pip install cn-legal-citation contract-review-checklist gutachten-cn legal-writing-samples
 
-[引注 v0.4.0](https://pypi.org/project/cn-legal-citation/) · [合同 v0.3.0](https://pypi.org/project/contract-review-checklist/) · [鉴定式 v0.4.0](https://pypi.org/project/gutachten-cn/) · [文书 v0.3.0](https://pypi.org/project/legal-writing-samples/)
+[引注 v0.5.0](https://pypi.org/project/cn-legal-citation/) · [合同 v0.4.0](https://pypi.org/project/contract-review-checklist/) · [鉴定式 v0.5.0](https://pypi.org/project/gutachten-cn/) · [文书 v0.4.0](https://pypi.org/project/legal-writing-samples/)
 
-批量体例对照、漏项卡片导出和文书严格检查请按对应仓库的说明从 main 分支运行。网页演示随源码更新，可能领先于安装包。
+已发布包与 `main` 分支 2026-12-25 零依赖升级同步（`PyYAML` 已降为可选 `[yaml]`）。
 
 </details>
 
